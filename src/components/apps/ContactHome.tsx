@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, type Variants } from "framer-motion"
-import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react"
+import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "../desktop/AppIcons"
 
 // Split the labels into platform and handle for a cleaner, two-line card layout
 const contacts = [
@@ -51,7 +51,7 @@ const itemVariants: Variants = {
 
 export default function ContactHome() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center overflow-y-auto bg-[#0a0a0a] px-4 py-8 md:px-12 md:py-12">
+    <div className="post-office flex h-full w-full flex-col items-center justify-center-safe overflow-y-auto bg-[#0a0a0a] px-4 py-8 md:px-12 md:py-12">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -81,7 +81,7 @@ export default function ContactHome() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex items-center gap-5 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-800/80 hover:shadow-xl hover:shadow-neutral-900/50"
+                className="letter group relative flex items-center gap-5 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-800/80 hover:shadow-xl hover:shadow-neutral-900/50"
               >
                 {/* Icon Container with subtle glow on hover */}
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neutral-800/80 text-neutral-400 transition-colors duration-300 group-hover:bg-blue-500/10 group-hover:text-blue-400">

@@ -9,7 +9,7 @@ import {
   Box, 
   Library, 
   Crown 
-} from "lucide-react"
+} from "../desktop/AppIcons"
 
 // Hobby Data Array
 const hobbies = [
@@ -98,7 +98,7 @@ export default function Hobbies() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
               whileHover={{ scale: 1.02 }}
-              className={`group relative overflow-hidden rounded-2xl border border-neutral-700/50 bg-neutral-800/40 p-6 hover:bg-neutral-800 transition-colors ${hobby.colSpan}`}
+              className={`hobby-card group relative overflow-hidden rounded-2xl border border-neutral-700/50 bg-neutral-800/40 p-6 hover:bg-neutral-800 transition-colors ${hobby.colSpan}`}
             >
               <div className={`absolute -right-8 -top-8 h-32 w-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 ${hobby.bgColor}`} />
               

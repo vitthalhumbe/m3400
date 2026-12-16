@@ -1,12 +1,12 @@
 "use client"
 
-import { Terminal, Cpu, LayoutTemplate } from "lucide-react"
+import { Terminal, Cpu, LayoutTemplate } from "../desktop/AppIcons"
 
 export default function AboutHome() {
   return (
-    <div className="h-full w-full p-4 md:p-8 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 overflow-auto">
+    <div className="profile h-full w-full p-4 md:p-8 flex flex-col md:flex-row items-center justify-center-safe gap-6 md:gap-12 overflow-auto">
       
-      <div className="w-40 h-40 md:w-64 md:h-64 shrink-0 rounded-2xl border border-neutral-700/50 bg-neutral-800/50 shadow-2xl overflow-hidden relative group">
+      <div className="portrait w-40 h-40 md:w-64 md:h-64 shrink-0 rounded-2xl border border-neutral-700/50 bg-neutral-800/50 shadow-2xl overflow-hidden relative group">
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
         <img
           src="/me.png"

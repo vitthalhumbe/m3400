@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Sparkles , BookOpen, TrendingUp, Hammer} from "lucide-react"
+import { Sparkles , BookOpen, TrendingUp, Hammer} from "../desktop/AppIcons"
 
 const sections = [
     {

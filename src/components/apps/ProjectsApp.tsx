@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import Tabs from "@/components/windows/Tabs"
 import { spProjects, Project } from "./ProjectsData"
-import { ExternalLink, Github, Image as ImageIcon } from "lucide-react"
+import { ExternalLink, Github, Image as ImageIcon } from "../desktop/AppIcons"
 
 type TabState = {
     id: string
@@ -39,11 +39,11 @@ export default function ProjectsApp() {
 
             <div className="flex-1 overflow-auto p-4 md:p-6">
                 {activeTab === "home" && (
-                    <div className="animate-in fade-in duration-300">
+                    <div className="gallery animate-in fade-in duration-300">
                         <div className="mb-6">
                             <h2 className="text-lg md:text-2xl font-bold text-white tracking-tight">Simple Projects (SPs)</h2>
-                            <p className="text-neutral-400 text-xs md:text-sm mt-3 md:mt-4 md:pr-[50%]">SPs means Simple Projects in my system. They are small, focused projects that I complete in around 2–3 days. Each SP is based on just one clear concept — like one ML algorithm, one backend feature, one API integration, or one UI idea. The goal is not to build something huge, but to deeply understand one topic and implement it properly in a practical way.</p>
-                            <p className="text-neutral-400 text-xs md:text-sm mt-3 md:pr-[50%]">They are different from my Mission 34 projects, which are bigger and long-term. SPs are like quick execution practice — build fast, learn fast, document shortly, and move to the next. I number them like SP-001, SP-002 and keep stacking them. Over time, these small projects improve my fundamentals, confidence, and consistency as an engineer.</p>
+                            <p className="text-neutral-400 text-xs md:text-sm mt-3 md:mt-4 max-w-3xl">SPs means Simple Projects in my system. They are small, focused projects that I complete in around 2–3 days. Each SP is based on just one clear concept — like one ML algorithm, one backend feature, one API integration, or one UI idea. The goal is not to build something huge, but to deeply understand one topic and implement it properly in a practical way.</p>
+                            <p className="text-neutral-400 text-xs md:text-sm mt-3 max-w-3xl">They are different from my Mission 34 projects, which are bigger and long-term. SPs are like quick execution practice — build fast, learn fast, document shortly, and move to the next. I number them like SP-001, SP-002 and keep stacking them. Over time, these small projects improve my fundamentals, confidence, and consistency as an engineer.</p>
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
@@ -53,15 +53,16 @@ export default function ProjectsApp() {
                                     onClick={() => openProjectTab(project)}
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.97 }}
-                                    className="aspect-square w-full overflow-hidden rounded-4xl border border-neutral-700/50 bg-neutral-900 shadow-lg"
+                                    className="project-file"
                                 >
                                     {project.image ? (
-                                        <img src={project.image} alt={project.title} className="h-full w-full object-cover" />
+                                        <img src={project.image} alt={project.title} className="w-full aspect-square object-cover" />
                                     ) : (
                                         <div className="flex h-full w-full items-center justify-center">
                                             <ImageIcon className="text-neutral-600" size={28} />
                                         </div>
                                     )}
+                                    <span>{project.title}</span>
                                 </motion.button>
                             ))}
                         </div>

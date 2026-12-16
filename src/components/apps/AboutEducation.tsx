@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { edu } from "./AboutEducationData"
-import { GraduationCap, MapPin, Calendar, Award } from "lucide-react"
+import { GraduationCap, MapPin, Calendar, Award } from "../desktop/AppIcons"
 
 export default function AboutEducation() {
     return (
