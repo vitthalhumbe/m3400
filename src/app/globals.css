@@ -896,3 +896,285 @@ a:focus-visible {
 .retro-app .letter span {
   overflow-wrap: anywhere;
 }
+
+/* Profile and Mission 34 additions */
+.bery-logo {
+  display: inline-block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: white url("/bery.jpg") 46% 38%/163% no-repeat;
+  border: var(--rim);
+  box-shadow: 2px 2px var(--ink);
+}
+.shortcuts .bery-logo {
+  width: 43px;
+  height: 43px;
+}
+.bery-shortcut:focus,
+.bery-shortcut:active,
+.mobile-links .bery-shortcut:hover {
+  outline: 1px dashed white;
+  outline-offset: -2px;
+  background: #35277566;
+}
+.bery-shortcut:active .bery-logo {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.caption-place {
+  font-size: 12px;
+  margin-right: 6px;
+}
+.links .quick-link,
+.mobile-card .quick-link {
+  background: #ffdb88;
+  border: var(--rim);
+  box-shadow: var(--raised);
+  font-weight: bold;
+}
+.quick-link:hover,
+.links .quick-link:hover {
+  background: #423788;
+  color: white;
+}
+.intro {
+  padding: 3.1cqw 4.3cqw;
+  grid-template-columns: minmax(0, 1fr) 46%;
+}
+.intro h1 {
+  font-size: 9.75cqw;
+  margin: 1.4cqw 0 2.1cqw;
+}
+.intro p {
+  font-size: clamp(13px, 1.96cqw, 22px);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.intro-text {
+  margin: 1.3cqw 0 2cqw;
+  line-height: 1.42;
+  font-size: clamp(13px, 1.68cqw, 19px);
+}
+.welcome-actions {
+  display: flex;
+  gap: 1.6cqw;
+  flex-wrap: wrap;
+}
+.welcome-actions .view {
+  margin: 0;
+  padding: 1.25cqw 1.5cqw;
+  font-size: clamp(12px, 1.7cqw, 19px);
+  white-space: nowrap;
+}
+.welcome-actions .secondary {
+  background: #dcd3ff;
+}
+.welcome-actions .secondary:hover {
+  background: white;
+}
+.highlights > span {
+  font-weight: bold;
+}
+.highlights .bery-logo {
+  width: 19px;
+  height: 19px;
+  box-shadow: none;
+  border-width: 1px;
+}
+@container (max-width:650px) {
+  .caption-place {
+    display: none;
+  }
+  .highlights > span {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .intro-text {
+    font-size: 12px;
+  }
+  .links button {
+    font-size: 13px;
+  }
+}
+.mobile-intro {
+  background: var(--paper);
+  border: var(--rim);
+  border-top: 0;
+  padding: 8px 12px 13px;
+}
+.mobile-intro .intro-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.mobile-intro .welcome-actions {
+  gap: 8px;
+}
+.mobile-intro .view {
+  flex: 1;
+  padding: 9px 2px;
+  font-size: clamp(11px, 3.45cqw, 14px);
+  text-align: center;
+}
+.mobile-bio p {
+  letter-spacing: 0;
+  font-size: clamp(11px, 3.6cqw, 15px);
+  line-height: 1.25;
+}
+.mobile-card .quick-link {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px;
+}
+.mobile-card .highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.mobile-card .highlights > span {
+  justify-content: center;
+  font-size: 12px;
+}
+.mobile-card .highlights > span:first-child {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.mobile-links {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.mobile-links a > span:last-child {
+  font-size: clamp(9px, 2.65vw, 12px);
+  padding: 2px;
+}
+.mobile-links .bery-logo {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 355px) {
+  .mobile-home .mobile-links a > div {
+    width: 40px;
+    height: 40px;
+  }
+}
+.profile-copy {
+  border: 1px dashed var(--ink);
+  background: #fffdf4;
+  padding: 15px;
+  font-size: 14px;
+  margin: 12px 0 20px;
+}
+.profile-copy p + p {
+  margin-top: 12px;
+}
+.achievements li,
+.award-line,
+.quick a,
+.featured-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.achievements li,
+.award-line {
+  margin-top: 8px;
+}
+.retro-app .mission-file[data-featured="true"] {
+  grid-column: 1/-1;
+  background: #ffe7a9;
+}
+.retro-app .mission-file[data-featured="true"]:hover {
+  background: #ffd8e5;
+}
+.featured-label {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 8px 24px;
+  list-style: square;
+  padding: 0 0 14px 20px;
+}
+.quick {
+  height: 100%;
+  padding: 22px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.quick header strong {
+  display: block;
+  font-size: 17px;
+  margin: 5px 0;
+  color: #564582;
+}
+.quick nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.quick .pixel,
+.quick .bery-logo {
+  width: 20px;
+  height: 20px;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.quick section {
+  border: var(--rim);
+  background: #efe8ff;
+  padding: 14px;
+  box-shadow: 3px 3px var(--ink);
+}
+.quick section + section {
+  background: #ffebbc;
+}
+.quick h3 {
+  margin-bottom: 9px;
+}
+.quick-project {
+  margin-bottom: 9px;
+}
+.retro-app .quick-project a:not(.letter) {
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+  box-shadow: none;
+}
+.quick .quick-skills {
+  margin-top: 14px;
+  background: #d1f2e8;
+}
+.quick-skills button {
+  margin: 10px 10px 0 0;
+}
+@media (max-width: 767px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .quick {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .quick header strong {
+    font-size: 15px;
+  }
+  .quick nav a {
+    max-width: 100%;
+  }
+  .mobile-home .mobile-links a > span:last-child {
+    font-size: clamp(9px, 2.65vw, 12px);
+    padding: 2px;
+  }
+}

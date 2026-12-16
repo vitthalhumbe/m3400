@@ -3,7 +3,10 @@ import {
   SiCplusplus,
   SiPython,
   SiHtml5,
-  SiCss3,
+  SiTypescript,
+  SiFastapi,
+  SiLlvm,
+  SiGnu,
   SiJavascript,
   SiReact,
   SiNodedotjs,
@@ -24,19 +27,28 @@ import {
   SiLinux,
   SiPostman,
   SiAmazonwebservices,
-} from "react-icons/si"
+} from "react-icons/si";
 
-import { FaJava } from "react-icons/fa"
-
+import { FaJava } from "react-icons/fa";
 
 export const technicalSkills = [
   {
-    title: "Programming & Core CS",
+    title: "Programming",
     skills: [
       { name: "C", icon: SiC },
       { name: "C++", icon: SiCplusplus },
       { name: "Python", icon: SiPython },
       { name: "Java", icon: FaJava },
+      { name: "TypeScript", icon: SiTypescript },
+    ],
+  },
+  {
+    title: "Systems Programming",
+    skills: [
+      { name: "Compiler Design", icon: SiCplusplus },
+      { name: "LLVM", icon: SiLlvm },
+      { name: "Memory Management", icon: SiC },
+      { name: "Language Design", icon: SiCplusplus },
     ],
   },
   {
@@ -44,11 +56,12 @@ export const technicalSkills = [
     skills: [
       { name: "HTML & CSS", icon: SiHtml5 },
       { name: "JavaScript", icon: SiJavascript },
-      { name: "React.js", icon: SiReact },
+      { name: "React", icon: SiReact },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "FastAPI", icon: SiFastapi },
     ],
   },
   {
@@ -59,8 +72,11 @@ export const technicalSkills = [
     ],
   },
   {
-    title: "AI & Machine Learning",
+    title: "AI/ML",
     skills: [
+      { name: "Machine Learning", icon: SiScikitlearn },
+      { name: "Deep Learning", icon: SiPytorch },
+      { name: "Generative AI", icon: SiTensorflow },
       { name: "Scikit-learn", icon: SiScikitlearn },
       { name: "Pandas", icon: SiPandas },
       { name: "TensorFlow", icon: SiTensorflow },
@@ -76,13 +92,14 @@ export const technicalSkills = [
     ],
   },
   {
-    title: "Tools & Platforms",
+    title: "Developer Tools",
     skills: [
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
       { name: "Linux", icon: SiLinux },
+      { name: "GCC", icon: SiGnu },
       { name: "Postman", icon: SiPostman },
       { name: "AWS (Basics)", icon: SiAmazonwebservices },
     ],
   },
-]
+];

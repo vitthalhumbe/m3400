@@ -1,3 +1,4 @@
+import {beryLinks} from "./profile"
 
 
 export type Project = {
@@ -10,10 +11,37 @@ export type Project = {
   status?: "Featured" | "Completed" | "In Progress" | "Not started"
   image?: string  
   mediaUrl?: string   
+  docs?:string
+  organization?:string
+  features?:string[]
   pdfDocUrl?: string  
 }
 
+export const bery:Project={
+ id:"m3405",
+ title:"M3405 — Bery Programming Language",
+ description:"Bery is a compiled, statically typed, object-oriented programming language built from scratch by a team of undergraduate developers. It focuses on simplicity, readability and efficient native execution through an LLVM-based compiler infrastructure.",
+ tech:["C++","LLVM","GCC","React","Vite"],
+ status:"Featured",
+ image:"/bery.jpg",
+ ...beryLinks,
+ features:[
+ "Custom lexer and recursive-descent parser",
+ "Abstract Syntax Tree and semantic analysis",
+ "LLVM IR generation and native compilation",
+ "Static type system",
+ "Object-oriented programming",
+ "Automatic garbage collection",
+ "Manual memory management",
+ "Module and import system",
+ "Standard library",
+ "Command-line interface",
+ "Documentation website",
+ "Interactive web playground (under construction)"
+ ]
+}
 export const m34Projects: Project[] = [
+  bery,
   {
     id: "m3400",
     title: "M3400 – Desktop OS Portfolio",

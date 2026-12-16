@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useWindowDrag } from "@/hooks/useWindowDrag";
-import { apps } from "../desktop/Dock";
+import QuickOverview from "../apps/QuickOverview";
+import { apps, overview } from "../desktop/Dock";
 import type { AppID } from "@/types/window";
 
 import SkillsApp from "../apps/SkillsApp";
@@ -15,6 +16,7 @@ import Hobbies from "../apps/Hobbies";
 type AppWindowProps = {
   id: AppID;
   zIndex: number;
+  onOpen: (id: AppID) => void;
   onFocus: (id: AppID) => void;
   onClose: (id: AppID) => void;
   onMinimize?: (id: AppID) => void;
@@ -23,6 +25,7 @@ type AppWindowProps = {
 export default function AppWindow({
   id,
   zIndex,
+  onOpen,
   onFocus,
   onClose,
   onMinimize,
@@ -31,7 +34,7 @@ export default function AppWindow({
   const [isMinimized, setIsMinimized] = useState(false);
 
   const drag = useWindowDrag(isMaximized);
-  const app = apps.find((a) => a.id === id);
+  const app = id === "overview" ? overview : apps.find((a) => a.id === id);
   useEffect(() => setIsMinimized(false), [zIndex]);
 
   return (
@@ -104,6 +107,7 @@ export default function AppWindow({
 
       <div className="h-[1px] w-full bg-neutral-800/80" />
       <div data-app={id} className="retro-app relative flex-1 overflow-hidden">
+        {id === "overview" && <QuickOverview open={onOpen} />}
         {id === "about" && <AboutApp />}
         {id === "projects" && <ProjectsApp />}
         {id === "skills" && <SkillsApp />}

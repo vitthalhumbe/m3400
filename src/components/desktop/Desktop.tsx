@@ -8,11 +8,13 @@ import AppWindow from "../windows/AppWindow";
 import Dock from "./Dock";
 import { City, Sky, Pixel, Player } from "./Retro";
 
+import { WelcomeActions, Highlights, BeryLogo } from "../apps/WelcomeContent";
+import { role, beryLinks, profileLinks } from "../apps/profile";
 const links = [
-  ["Resume.pdf", "/Resume.pdf", "file"],
+  ["Resume.pdf", profileLinks.resume, "file"],
   ["LeetCode", "https://leetcode.com/vitthal_28", "code"],
-  ["GitHub", "https://github.com/vitthalhumbe", "cat"],
-  ["LinkedIn", "https://www.linkedin.com/in/vitthal-humbe-9a8b12264", "in"],
+  ["GitHub", profileLinks.github, "cat"],
+  ["LinkedIn", profileLinks.linkedin, "in"],
 ] as const;
 
 export default function Desktop() {
@@ -76,6 +78,15 @@ export default function Desktop() {
               {name}
             </a>
           ))}
+          <a
+            className="bery-shortcut"
+            href={beryLinks.live}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BeryLogo />
+            Bery
+          </a>
           <button onClick={() => setTheme((theme + 1) % 3)}>
             <Pixel name="picture" />
             Wallpaper
@@ -103,6 +114,14 @@ export default function Desktop() {
               <Pixel name="computer" />
               portfolio.exe
               <span />
+              <small className="caption-place">
+                Kolhapur, India ·{" "}
+                {time.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  weekday: "short",
+                })}
+              </small>
               <button
                 aria-label="Hide welcome"
                 onClick={() => setMode("hidden")}
@@ -123,6 +142,12 @@ export default function Desktop() {
               </button>
             </div>
             <div className="links">
+              <button
+                className="quick-link"
+                onClick={() => openWindow("overview")}
+              >
+                Quick Overview
+              </button>
               <button onClick={() => openWindow("about")}>About Me</button>
               <button onClick={() => openWindow("projects")}>Projects</button>
               <button onClick={() => openWindow("contact")}>Contact</button>
@@ -138,26 +163,12 @@ export default function Desktop() {
                   <br />
                   <span>Humbe</span>
                 </h1>
-                <p>Computer Engineer</p>
-                <button className="view" onClick={() => openWindow("projects")}>
-                  View projects ↗
-                </button>
+                <p>{role}</p>
+                <WelcomeActions open={openWindow} />
               </div>
               <City />
             </div>
-            <div className="info">
-              <span>
-                <Pixel name="pin" /> Kolhapur, India
-              </span>
-              <span>40+ projects</span>
-              <span>
-                {time.toLocaleDateString("en-US", {
-                  weekday: "short",
-                  day: "numeric",
-                  month: "short",
-                })}
-              </span>
-            </div>
+            <Highlights />
           </section>
         )}
         {windows.map((w) => (
@@ -165,6 +176,7 @@ export default function Desktop() {
             key={w.id}
             id={w.id}
             zIndex={w.zIndex}
+            onOpen={openWindow}
             onFocus={bringToFront}
             onClose={closeWindow}
           />
@@ -198,7 +210,7 @@ export default function Desktop() {
           >
             View Source
           </a>
-          <a href={links[3][1]} target="_blank" rel="noreferrer">
+          <a href={profileLinks.linkedin} target="_blank" rel="noreferrer">
             Connect
           </a>
         </div>

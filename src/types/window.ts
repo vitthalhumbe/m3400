@@ -1,4 +1,5 @@
 export type AppID =
+  | "overview"
   | "about"
   | "skills"
   | "projects"

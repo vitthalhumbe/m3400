@@ -1,5 +1,6 @@
 "use client"
 
+import {profileLinks} from "./profile"
 import { motion, type Variants } from "framer-motion"
 import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "../desktop/AppIcons"
 
@@ -7,21 +8,21 @@ import { Mail, Github, Linkedin, Instagram, ArrowUpRight } from "../desktop/AppI
 const contacts = [
   {
     platform: "Email",
-    handle: "vitthal.3454@gmail.com",
+    handle: profileLinks.email,
     icon: Mail,
-    href: "mailto:vitthal.3454@gmail.com",
+    href: "mailto:"+profileLinks.email,
   },
   {
     platform: "LinkedIn",
-    handle: "VitthalHumbe",
+    handle: "Vitthal Humbe",
     icon: Linkedin,
-    href: "https://www.linkedin.com/in/vitthalhumbe",
+    href: profileLinks.linkedin,
   },
   {
     platform: "GitHub",
     handle: "vitthalhumbe",
     icon: Github,
-    href: "https://github.com/vitthalhumbe",
+    href: profileLinks.github,
   },
   {
     platform: "Instagram",

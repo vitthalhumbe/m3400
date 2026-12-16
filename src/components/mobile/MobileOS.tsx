@@ -1,86 +1,134 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import {apps} from "../desktop/Dock"
-import { Sky, City, Player, Pixel } from "../desktop/Retro"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect } from "react";
+import { WelcomeActions, Highlights, BeryLogo } from "../apps/WelcomeContent";
+import { role, beryLinks, profileLinks } from "../apps/profile";
+import QuickOverview from "../apps/QuickOverview";
+import { apps, overview } from "../desktop/Dock";
+import { Sky, City, Player, Pixel } from "../desktop/Retro";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Signal, Wifi, BatteryFull,
-  ArrowLeft, Circle, Square, X,
-} from "lucide-react"
-import type { AppID } from "@/types/window"
+  Signal,
+  Wifi,
+  BatteryFull,
+  ArrowLeft,
+  Circle,
+  Square,
+  X,
+} from "lucide-react";
+import type { AppID } from "@/types/window";
 
-import AboutApp from "@/components/apps/AboutApp"
-import ProjectsApp from "@/components/apps/ProjectsApp"
-import SkillsApp from "@/components/apps/SkillsApp"
-import Mission34App from "@/components/apps/Mission34App"
-import ContactApp from "@/components/apps/ContactApp"
-import Hobbies from "@/components/apps/Hobbies"
+import AboutApp from "@/components/apps/AboutApp";
+import ProjectsApp from "@/components/apps/ProjectsApp";
+import SkillsApp from "@/components/apps/SkillsApp";
+import Mission34App from "@/components/apps/Mission34App";
+import ContactApp from "@/components/apps/ContactApp";
+import Hobbies from "@/components/apps/Hobbies";
 
 const links = [
-  { label: "Resume", icon: <Pixel name="file"/>, bg: "bg-red-500", url: "/Resume.pdf" },
-  { label: "LeetCode", icon: <Pixel name="code"/>, bg: "bg-yellow-500", url: "https://leetcode.com/vitthal_28" },
-  { label: "GitHub", icon: <Pixel name="cat"/>, bg: "bg-neutral-700", url: "https://github.com/vitthalhumbe" },
-  { label: "LinkedIn", icon: <Pixel name="in"/>, bg: "bg-blue-600", url: "https://www.linkedin.com/in/vitthal-humbe-9a8b12264" },
-]
+  { label: "Bery", icon: <BeryLogo />, bg: "", url: beryLinks.live },
+  {
+    label: "Resume",
+    icon: <Pixel name="file" />,
+    bg: "bg-red-500",
+    url: profileLinks.resume,
+  },
+  {
+    label: "LeetCode",
+    icon: <Pixel name="code" />,
+    bg: "bg-yellow-500",
+    url: "https://leetcode.com/vitthal_28",
+  },
+  {
+    label: "GitHub",
+    icon: <Pixel name="cat" />,
+    bg: "bg-neutral-700",
+    url: profileLinks.github,
+  },
+  {
+    label: "LinkedIn",
+    icon: <Pixel name="in" />,
+    bg: "bg-blue-600",
+    url: profileLinks.linkedin,
+  },
+];
 
-function renderAppContent(id: AppID) {
+function renderAppContent(id: AppID, open: (id: AppID) => void) {
   switch (id) {
-    case "about": return <AboutApp />
-    case "projects": return <ProjectsApp />
-    case "skills": return <SkillsApp />
-    case "mission34": return <Mission34App />
-    case "contact": return <ContactApp />
-    case "hobbies": return <Hobbies />
-    default: return null
+    case "overview":
+      return <QuickOverview open={open} />;
+    case "about":
+      return <AboutApp />;
+    case "projects":
+      return <ProjectsApp />;
+    case "skills":
+      return <SkillsApp />;
+    case "mission34":
+      return <Mission34App />;
+    case "contact":
+      return <ContactApp />;
+    case "hobbies":
+      return <Hobbies />;
+    default:
+      return null;
   }
 }
 
 export default function MobileOS() {
-  const [time, setTime] = useState(new Date())
-  const [openApps, setOpenApps] = useState<AppID[]>([])
-  const [activeApp, setActiveApp] = useState<AppID | null>(null)
-  const [showRecents, setShowRecents] = useState(false)
+  const [time, setTime] = useState(new Date());
+  const [openApps, setOpenApps] = useState<AppID[]>([]);
+  const [activeApp, setActiveApp] = useState<AppID | null>(null);
+  const [showRecents, setShowRecents] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => setTime(new Date()), 1000 * 30)
-    return () => clearInterval(t)
-  }, [])
+    const t = setInterval(() => setTime(new Date()), 1000 * 30);
+    return () => clearInterval(t);
+  }, []);
 
   const formatStatusTime = (d: Date) =>
-    d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: false })
+    d.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: false,
+    });
 
   const formatDate = (d: Date) =>
-    d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).toUpperCase()
+    d
+      .toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      })
+      .toUpperCase();
 
   const launchApp = (id: AppID) => {
-    setOpenApps(prev => (prev.includes(id) ? prev : [...prev, id]))
-    setActiveApp(id)
-    setShowRecents(false)
-  }
+    setOpenApps((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    setActiveApp(id);
+    setShowRecents(false);
+  };
 
   const goHome = () => {
-    setActiveApp(null)
-    setShowRecents(false)
-  }
+    setActiveApp(null);
+    setShowRecents(false);
+  };
 
   const goBack = () => {
-    if (showRecents) return setShowRecents(false)
-    if (activeApp) return goHome()
-  }
+    if (showRecents) return setShowRecents(false);
+    if (activeApp) return goHome();
+  };
 
   const toggleRecents = () => {
-    setShowRecents(v => !v)
-  }
+    setShowRecents((v) => !v);
+  };
 
   const closeFromRecents = (id: AppID) => {
-    setOpenApps(prev => prev.filter(a => a !== id))
-    if (activeApp === id) setActiveApp(null)
-  }
+    setOpenApps((prev) => prev.filter((a) => a !== id));
+    if (activeApp === id) setActiveApp(null);
+  };
 
   return (
     <div className="phone relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#050505] font-sans text-white select-none">
-      <Sky/>
+      <Sky />
       <div className="phone-status z-40 flex items-center justify-between px-5 py-1  text-xs font-medium text-neutral-200">
         <span>{formatStatusTime(time)}</span>
         <div className="flex items-center gap-1.5">
@@ -96,21 +144,44 @@ export default function MobileOS() {
         <div className="absolute inset-0 overflow-y-auto">
           <div className="mobile-home">
             <div className="bevel mobile-card">
-             <div className="caption">portfolio.exe<span/>{formatDate(time)}</div>
-             <div className="mobile-bio">
-              <div><h1>Vitthal<br/><span>Humbe</span></h1><p>Computer Engineer</p></div>
-              <City/>
-             </div>
-             <Player/>
+              <div className="caption">
+                portfolio.exe
+                <span />
+                {formatDate(time)}
+              </div>
+              <div className="mobile-bio">
+                <div>
+                  <h1>
+                    Vitthal
+                    <br />
+                    <span>Humbe</span>
+                  </h1>
+                  <p>{role}</p>
+                </div>
+                <City />
+              </div>
+              <div className="mobile-intro">
+                <WelcomeActions open={launchApp} />
+              </div>
+              <Highlights />
+              <button
+                className="quick-link"
+                onClick={() => launchApp("overview")}
+              >
+                Quick Overview
+              </button>
+              <Player />
             </div>
             <div className="mobile-apps">
-              {apps.map(app => (
+              {apps.map((app) => (
                 <button
                   key={app.id}
                   onClick={() => launchApp(app.id)}
                   className="flex flex-col items-center gap-1.5"
                 >
-                  <div className={`flex h-14 w-14 items-center justify-center rounded-2xl  text-white shadow-lg active:scale-95 transition-transform`}>
+                  <div
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl  text-white shadow-lg active:scale-95 transition-transform`}
+                  >
                     {app.icon}
                   </div>
                   <span className="text-[10px] font-medium text-neutral-300 text-center leading-tight">
@@ -121,15 +192,20 @@ export default function MobileOS() {
             </div>
 
             <div className="mobile-links">
-              {links.map(link => (
+              {links.map((link) => (
                 <a
                   key={link.label}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex flex-col items-center gap-1.5"
+                  className={
+                    "flex flex-col items-center gap-1.5 " +
+                    (link.label === "Bery" ? "bery-shortcut" : "")
+                  }
                 >
-                  <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${link.bg} text-white shadow-lg active:scale-95 transition-transform`}>
+                  <div
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl ${link.bg} text-white shadow-lg active:scale-95 transition-transform`}
+                  >
                     {link.icon}
                   </div>
                   <span className="text-[10px] font-medium text-neutral-300 text-center leading-tight">
@@ -145,14 +221,15 @@ export default function MobileOS() {
         <AnimatePresence>
           {activeApp && !showRecents && (
             <motion.div
-              data-app={activeApp} key={activeApp}
+              data-app={activeApp}
+              key={activeApp}
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
               className="retro-app absolute inset-0 z-30 flex flex-col overflow-y-auto bg-[#0a0a0a] px-3 pt-2"
             >
-              {renderAppContent(activeApp)}
+              {renderAppContent(activeApp, launchApp)}
             </motion.div>
           )}
         </AnimatePresence>
@@ -176,8 +253,11 @@ export default function MobileOS() {
                 </div>
               ) : (
                 <div className="flex flex-1 items-center gap-4 overflow-x-auto px-5 py-6 snap-x snap-mandatory">
-                  {openApps.map(id => {
-                    const meta = apps.find(a => a.id === id)!
+                  {openApps.map((id) => {
+                    const meta =
+                      id === "overview"
+                        ? overview
+                        : apps.find((a) => a.id === id)!;
                     return (
                       <div
                         key={id}
@@ -187,10 +267,14 @@ export default function MobileOS() {
                           onClick={() => launchApp(id)}
                           className="flex h-full w-full flex-col items-center justify-center gap-4 bg-neutral-900"
                         >
-                          <div className={`flex h-16 w-16 items-center justify-center rounded-2xl  text-white shadow-lg`}>
+                          <div
+                            className={`flex h-16 w-16 items-center justify-center rounded-2xl  text-white shadow-lg`}
+                          >
                             {meta.icon}
                           </div>
-                          <span className="text-sm font-semibold text-neutral-200">{meta.label}</span>
+                          <span className="text-sm font-semibold text-neutral-200">
+                            {meta.label}
+                          </span>
                         </button>
 
                         <button
@@ -201,7 +285,7 @@ export default function MobileOS() {
                           <X size={16} />
                         </button>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               )}
@@ -209,8 +293,8 @@ export default function MobileOS() {
               {openApps.length > 0 && (
                 <button
                   onClick={() => {
-                    setOpenApps([])
-                    setActiveApp(null)
+                    setOpenApps([]);
+                    setActiveApp(null);
                   }}
                   className="mx-auto mb-4 rounded-full border border-neutral-800 px-4 py-1.5 text-xs font-medium text-neutral-400 active:scale-95"
                 >
@@ -224,16 +308,28 @@ export default function MobileOS() {
 
       {/* Android nav bar */}
       <div className="mobile-nav relative z-40 flex items-center justify-around border-t border-neutral-900 bg-[#050505] px-8 py-3 pb-[env(safe-area-inset-bottom,12px)]">
-        <button aria-label="Back" onClick={goBack} className="text-neutral-400 active:text-white">
+        <button
+          aria-label="Back"
+          onClick={goBack}
+          className="text-neutral-400 active:text-white"
+        >
           <ArrowLeft size={20} />
         </button>
-        <button aria-label="Home" onClick={goHome} className="text-neutral-400 active:text-white">
+        <button
+          aria-label="Home"
+          onClick={goHome}
+          className="text-neutral-400 active:text-white"
+        >
           <Circle size={20} />
         </button>
-        <button aria-label="Recent apps" onClick={toggleRecents} className={`active:text-white ${showRecents ? "text-white" : "text-neutral-400"}`}>
+        <button
+          aria-label="Recent apps"
+          onClick={toggleRecents}
+          className={`active:text-white ${showRecents ? "text-white" : "text-neutral-400"}`}
+        >
           <Square size={18} />
         </button>
       </div>
     </div>
-  )
+  );
 }

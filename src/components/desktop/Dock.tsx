@@ -11,6 +11,12 @@ export const apps = [
   { id: "contact", label: "Contact", icon: <Pixel name="mail" /> },
 ] as const;
 
+export const overview = {
+  id: "overview",
+  label: "Quick Overview",
+  icon: <Pixel name="file" />,
+} as const;
+
 export default function Dock({
   onOpen,
   onHome,
