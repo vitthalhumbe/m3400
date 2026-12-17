@@ -10,7 +10,7 @@ export function WelcomeActions({ open }: { open: (id: AppID) => void }) {
     <>
       <div className="intro-text">{intro}</div>
       <div className="welcome-actions">
-        <button className="view" onClick={() => open("projects")}>
+        <button className="view" onClick={() => open("mission34")}>
           View Projects ↗
         </button>
         <a
