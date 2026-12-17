@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { WelcomeActions, Highlights, BeryLogo } from "../apps/WelcomeContent";
+import { BeryLogo } from "../apps/WelcomeContent";
 import { role, beryLinks, profileLinks } from "../apps/profile";
 import QuickOverview from "../apps/QuickOverview";
 import { apps, overview } from "../desktop/Dock";
-import { Sky, City, Player, Pixel } from "../desktop/Retro";
+import { Sky, City, Pixel } from "../desktop/Retro";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Signal,
@@ -160,17 +160,12 @@ export default function MobileOS() {
                 </div>
                 <City />
               </div>
-              <div className="mobile-intro">
-                <WelcomeActions open={launchApp} />
-              </div>
-              <Highlights />
               <button
                 className="quick-link"
                 onClick={() => launchApp("overview")}
               >
                 Quick Overview
               </button>
-              <Player />
             </div>
             <div className="mobile-apps">
               {apps.map((app) => (
