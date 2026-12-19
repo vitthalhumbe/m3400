@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./blog.css";
+import Desktop from "@/components/desktop/Desktop";
+import { listPosts } from "@/lib/blogs";
 
 export const metadata: Metadata = {
   title: "Vitthal Humbe",
@@ -14,6 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Desktop latest={listPosts()[0]} />
         {children}
       </body>
     </html>

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { BeryLogo } from "../apps/WelcomeContent";
 import { role, beryLinks, profileLinks } from "../apps/profile";
 import QuickOverview from "../apps/QuickOverview";
+import Link from "next/link";
 import { apps, overview } from "../desktop/Dock";
 import { Sky, City, Pixel } from "../desktop/Retro";
 import { motion, AnimatePresence } from "framer-motion";
@@ -168,6 +169,15 @@ export default function MobileOS() {
               </button>
             </div>
             <div className="mobile-apps">
+              <Link
+                className="mobile-blog flex flex-col items-center gap-1.5"
+                href="/blog"
+              >
+                <div className="flex items-center justify-center">
+                  <Pixel name="book" />
+                </div>
+                <span>Blogs.exe</span>
+              </Link>
               {apps.map((app) => (
                 <button
                   key={app.id}

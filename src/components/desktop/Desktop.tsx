@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { useWindowDrag } from "@/hooks/useWindowDrag";
 import { useWindowManager } from "@/hooks/useWindowManager";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Post } from "@/lib/blogs";
 import MobileOS from "../mobile/MobileOS";
 import AppWindow from "../windows/AppWindow";
 import Dock from "./Dock";
@@ -17,7 +20,8 @@ const links = [
   ["LinkedIn", profileLinks.linkedin, "in"],
 ] as const;
 
-export default function Desktop() {
+export default function Desktop({ latest }: { latest?: Post }) {
+  const reading = usePathname().startsWith("/blog");
   const mobile = useIsMobile();
   const manager = useWindowManager();
   const { windows, closeWindow, resetDesktop } = manager;
@@ -57,9 +61,15 @@ export default function Desktop() {
     setMode("normal");
   };
   if (mobile === null) return null;
-  if (mobile) return <MobileOS />;
+  if (mobile)
+    return (
+      <div inert={reading}>
+        <MobileOS />
+      </div>
+    );
   return (
     <main
+      inert={reading}
       className="retro"
       onContextMenu={(e) => {
         e.preventDefault();
@@ -71,7 +81,18 @@ export default function Desktop() {
     >
       <Sky theme={theme} />
       <div className="workspace">
+        {latest && (
+          <Link className="latest-note" href={"/blog/" + latest.slug}>
+            <small>Latest post ↗</small>
+            <strong>{latest.title}</strong>
+            <time>{latest.date}</time>
+          </Link>
+        )}
         <aside className="shortcuts">
+          <Link href="/blog">
+            <Pixel name="book" />
+            Blogs.exe
+          </Link>
           {links.map(([name, url, Icon]) => (
             <a key={name} href={url} target="_blank" rel="noreferrer">
               <Pixel name={Icon} />

@@ -1,5 +1,4 @@
-import Desktop from "@/components/desktop/Desktop"
-
+// The shared layout keeps the desktop mounted while reading.
 export default function Home() {
-  return <Desktop />
+  return null;
 }
