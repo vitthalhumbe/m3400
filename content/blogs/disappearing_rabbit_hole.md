@@ -1,4 +1,3 @@
-
 ---
 title: "Disappearing Rabbit Hole"
 description: "Are AI tools making us less curious about technology?"
