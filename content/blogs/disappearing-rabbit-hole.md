@@ -13,9 +13,12 @@ Programming was used to be very interesting journey. Previously, solving a probl
 Before even we can code, we had to learn the concepts that we are not familiar with, then understanding it's implementation and finally write our logic and to understand the concepts we were googling it with - "How does the A* algorithm works?". But now, it feels like understanding concepts is optional as AI can give you code directly just by saying - "Give me Python program for A* algorithm". 
 
 > Previously : How does a compiler work?
+
 > Nowadays : Generate a compiler for me.
 
+
 > Previously : How does this algorithm works?
+
 > Nowadays : Give me the optimized implementation of this algorithm.
 
 The shift from questions to order, is all it take to lose our mind.
@@ -39,6 +42,8 @@ Experienced programmers have foundational, core knowledge of computer science an
 _Bad side of using AI is totally relying on the tools, and just accepting it's all suggestions blinding to build solutions for you. AI also can have good opposite effects - making difficult concepts more accessible, experimentation, exploring unfamiliar fields - The outcome depends on how someone uses it_
 
 > will future engineers understand the systems they maintain? 
+
 > Will having a deep technical knowledge become a rare specialization? 
+
 > Or, AI will allow us to explore even deeper questions?
 
