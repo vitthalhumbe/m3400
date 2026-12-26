@@ -1,7 +1,7 @@
 ---
 title: "Disappearing Rabbit Hole"
 description: "Are AI tools making us less curious about technology?"
-date: 2026-12-26
+date: "2026-12-26"
 category: Engineering
 tags: [AI, Technology]
 draft: false
